@@ -1,0 +1,38 @@
+name: GI Digest Bot
+
+on:
+  schedule:
+    # IBD botとは別の時刻に実行(JST 8:00 / 13:00 / 19:00 / 23:00)
+    # → UTC 23:00 / 04:00 / 10:00 / 14:00
+    - cron: '0 23 * * *'   # JST 08:00
+    - cron: '0 4 * * *'    # JST 13:00
+    - cron: '0 10 * * *'   # JST 19:00
+    - cron: '0 14 * * *'   # JST 23:00
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run bot
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PUBMED_EMAIL: ${{ secrets.PUBMED_EMAIL }}
+          PUBMED_API_KEY: ${{ secrets.PUBMED_API_KEY }}
+        run: python src/main.py
