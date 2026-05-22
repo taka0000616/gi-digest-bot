@@ -36,7 +36,7 @@ IBD paper bot と同じNotion統合論文DBを使用する前提。
 | Secret名 | 値 |
 |---|---|
 | `NOTION_TOKEN` | Notion Integration token |
-| `NOTION_DATABASE_ID` | `a65693b6-4d0d-4050-8713-8300ee4a7fba` |
+| `NOTION_DATABASE_ID` |  |
 | `ANTHROPIC_API_KEY` | Anthropic API key |
 | `PUBMED_EMAIL` | NCBIメール |
 | `PUBMED_API_KEY` | (任意) NCBI API key |
